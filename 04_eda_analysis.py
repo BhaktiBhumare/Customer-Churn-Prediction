@@ -5,19 +5,17 @@ import seaborn as sns
 
 df = pd.read_csv("data/processed/cleaned_customer_churn.csv")
 
-
 print("\n--- DATASET SHAPE ---")
 print(df.shape)
 
 print("\n--- CHURN COUNT ---")
 print(df["Churn"].value_counts())
 
-# Calculate churn percentages
 print("\n--- CHURN PERCENTAGE ---")
 churn_percentage = df["Churn"].value_counts(normalize=True) * 100
 print(churn_percentage)
 
-# Create a bar chart
+
 plt.figure(figsize=(7, 5))
 
 sns.countplot(data=df, x="Churn")
@@ -29,7 +27,6 @@ plt.ylabel("Number of Customers")
 plt.tight_layout()
 plt.show()
 
-# Create a pie chart
 plt.figure(figsize=(6, 6))
 
 plt.pie(
@@ -55,25 +52,20 @@ print("\nChurn Distribution:")
 print(df["Churn"].value_counts())
 
 
-# ==========================================
-# STEP 5.2: CUSTOMER TENURE VS CHURN
-# ==========================================
+# CUSTOMER TENURE VS CHURN
 
-# 1. Display average tenure for each churn group
 print("\n--- AVERAGE TENURE BY CHURN ---")
 
 average_tenure = df.groupby("Churn")["tenure"].mean()
 
 print(average_tenure)
 
-# 2. Display median tenure for each churn group
 print("\n--- MEDIAN TENURE BY CHURN ---")
 
 median_tenure = df.groupby("Churn")["tenure"].median()
 
 print(median_tenure)
 
-# 3. Create histogram
 plt.figure(figsize=(9, 5))
 
 sns.histplot(
@@ -92,7 +84,6 @@ plt.ylabel("Number of Customers")
 plt.tight_layout()
 plt.show()
 
-# 4. Create box plot
 plt.figure(figsize=(8, 5))
 
 sns.boxplot(
@@ -109,11 +100,8 @@ plt.tight_layout()
 plt.show()
 
 
-# ==========================================
-# STEP 5.3: CONTRACT TYPE VS CUSTOMER CHURN
-# ==========================================
+#CONTRACT TYPE VS CUSTOMER CHURN
 
-# 1. Count customers by contract and churn
 print("\n--- CONTRACT TYPE VS CHURN COUNT ---")
 
 contract_count = pd.crosstab(
@@ -123,7 +111,6 @@ contract_count = pd.crosstab(
 
 print(contract_count)
 
-# 2. Calculate churn percentage for each contract
 print("\n--- CHURN PERCENTAGE BY CONTRACT ---")
 
 contract_churn_percentage = (
@@ -136,7 +123,6 @@ contract_churn_percentage = (
 
 print(contract_churn_percentage)
 
-# 3. Create count plot
 plt.figure(figsize=(9, 5))
 
 sns.countplot(
@@ -152,7 +138,6 @@ plt.ylabel("Number of Customers")
 plt.tight_layout()
 plt.show()
 
-# 4. Create churn percentage chart
 plt.figure(figsize=(9, 5))
 
 contract_churn_percentage["Yes"].plot(
@@ -167,26 +152,20 @@ plt.xticks(rotation=0)
 plt.tight_layout()
 plt.show()
 
+# MONTHLY CHARGES VS CUSTOMER CHURN
 
-# ==========================================
-# STEP 5.4: MONTHLY CHARGES VS CUSTOMER CHURN
-# ==========================================
-
-# 1. Calculate average monthly charges
 print("\n--- AVERAGE MONTHLY CHARGES BY CHURN ---")
 
 average_charges = df.groupby("Churn")["MonthlyCharges"].mean()
 
 print(average_charges)
 
-# 2. Calculate median monthly charges
 print("\n--- MEDIAN MONTHLY CHARGES BY CHURN ---")
 
 median_charges = df.groupby("Churn")["MonthlyCharges"].median()
 
 print(median_charges)
 
-# 3. Create box plot
 plt.figure(figsize=(8, 5))
 
 sns.boxplot(
@@ -202,7 +181,6 @@ plt.ylabel("Monthly Charges")
 plt.tight_layout()
 plt.show()
 
-# 4. Create histogram
 plt.figure(figsize=(9, 5))
 
 sns.histplot(
@@ -222,11 +200,9 @@ plt.tight_layout()
 plt.show()
 
 
-# ==========================================
-# STEP 5.5: PAYMENT METHOD VS CUSTOMER CHURN
-# ==========================================
 
-# 1. Count customers by payment method and churn
+# PAYMENT METHOD VS CUSTOMER CHURN
+
 print("\n--- PAYMENT METHOD VS CHURN COUNT ---")
 
 payment_count = pd.crosstab(
@@ -236,7 +212,6 @@ payment_count = pd.crosstab(
 
 print(payment_count)
 
-# 2. Calculate churn percentage for each payment method
 print("\n--- CHURN PERCENTAGE BY PAYMENT METHOD ---")
 
 payment_churn_percentage = (
@@ -249,7 +224,6 @@ payment_churn_percentage = (
 
 print(payment_churn_percentage.round(2))
 
-# 3. Create count plot
 plt.figure(figsize=(11, 6))
 
 sns.countplot(
@@ -266,7 +240,6 @@ plt.xticks(rotation=20, ha="right")
 plt.tight_layout()
 plt.show()
 
-# 4. Create churn percentage chart
 plt.figure(figsize=(10, 5))
 
 payment_churn_percentage["Yes"].plot(
@@ -282,11 +255,8 @@ plt.tight_layout()
 plt.show()
 
 
-# ==========================================
-# STEP 5.6: INTERNET SERVICE VS CUSTOMER CHURN
-# ==========================================
+# INTERNET SERVICE VS CUSTOMER CHURN
 
-# 1. Count customers by internet service and churn
 print("\n--- INTERNET SERVICE VS CHURN COUNT ---")
 
 internet_count = pd.crosstab(
@@ -296,7 +266,6 @@ internet_count = pd.crosstab(
 
 print(internet_count)
 
-# 2. Calculate churn percentage
 print("\n--- CHURN PERCENTAGE BY INTERNET SERVICE ---")
 
 internet_churn_percentage = (
@@ -309,7 +278,6 @@ internet_churn_percentage = (
 
 print(internet_churn_percentage.round(2))
 
-# 3. Create count plot
 plt.figure(figsize=(9, 5))
 
 sns.countplot(
@@ -325,7 +293,6 @@ plt.ylabel("Number of Customers")
 plt.tight_layout()
 plt.show()
 
-# 4. Create churn percentage chart
 plt.figure(figsize=(8, 5))
 
 internet_churn_percentage["Yes"].plot(kind="bar")

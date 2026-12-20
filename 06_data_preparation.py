@@ -1,12 +1,9 @@
 import pandas as pd
 
-# Load the feature-engineered dataset
 df = pd.read_csv("data/processed/feature_engineered_customer_churn.csv")
 
 print("Dataset loaded successfully!")
 print("Dataset shape:", df.shape)
-
-# Separate input features (X) and target variable (y)
 
 X = df.drop(columns=["Churn", "customerID"])
 
@@ -23,8 +20,6 @@ print(y.value_counts())
 
 from sklearn.model_selection import train_test_split
 
-# Split dataset into training and testing sets
-
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -33,8 +28,6 @@ X_train, X_test, y_train, y_test = train_test_split(
     stratify=y
 )
 
-# Display dataset shapes
-
 print("\n--- TRAIN TEST SPLIT ---")
 
 print("Training features:", X_train.shape)
@@ -42,9 +35,6 @@ print("Testing features:", X_test.shape)
 
 print("Training target:", y_train.shape)
 print("Testing target:", y_test.shape)
-
-
-# Verify churn distribution in training and testing datasets
 
 print("\n--- TRAINING DATA CHURN DISTRIBUTION ---")
 
@@ -58,8 +48,6 @@ print("\n--- TESTING DATA CHURN DISTRIBUTION ---")
 print(y_test.value_counts())
 print("\nTesting churn percentage:")
 print(y_test.value_counts(normalize=True) * 100)
-
-# Identify numerical and categorical columns
 
 numerical_columns = X.select_dtypes(
     include=["int64", "float64"]
@@ -88,21 +76,15 @@ from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 
-# Numerical preprocessing pipeline
-
 numerical_pipeline = Pipeline(steps=[
     ("imputer", SimpleImputer(strategy="median")),
     ("scaler", StandardScaler())
 ])
 
-# Categorical preprocessing pipeline
-
 categorical_pipeline = Pipeline(steps=[
     ("imputer", SimpleImputer(strategy="most_frequent")),
     ("encoder", OneHotEncoder(handle_unknown="ignore"))
 ])
-
-# Combine numerical and categorical pipelines
 
 preprocessor = ColumnTransformer(transformers=[
     ("num", numerical_pipeline, numerical_columns),
@@ -111,10 +93,8 @@ preprocessor = ColumnTransformer(transformers=[
 
 print("\nPreprocessing pipeline created successfully!")
 
-# Fit and transform training data
 X_train_processed = preprocessor.fit_transform(X_train)
 
-# Transform testing data
 X_test_processed = preprocessor.transform(X_test)
 
 

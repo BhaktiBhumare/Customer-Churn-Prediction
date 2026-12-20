@@ -4,9 +4,8 @@ import joblib
 import streamlit as st
 
 
-# ==========================================
-# 1. APPLICATION CONFIGURATION
-# ==========================================
+# APPLICATION CONFIGURATION
+
 
 st.set_page_config(
     page_title="Customer Churn Prediction",
@@ -15,9 +14,8 @@ st.set_page_config(
 )
 
 
-# ==========================================
-# 2. LOAD TRAINED MACHINE LEARNING MODEL
-# ==========================================
+# LOAD TRAINED MACHINE LEARNING MODEL
+
 
 @st.cache_resource
 def load_model():
@@ -26,18 +24,14 @@ def load_model():
 
 random_forest_model = load_model()
 
-
-# ==========================================
-# 3. INITIALIZE PREDICTION HISTORY
-# ==========================================
+# INITIALIZE PREDICTION HISTORY
 
 if "prediction_history" not in st.session_state:
     st.session_state.prediction_history = []
 
 
-# ==========================================
-# 4. APPLICATION TITLE
-# ==========================================
+# APPLICATION TITLE
+
 
 st.title("Intelligent Customer Churn Prediction")
 
@@ -53,9 +47,8 @@ st.write(
 st.divider()
 
 
-# ==========================================
-# 5. CUSTOMER INFORMATION
-# ==========================================
+# CUSTOMER INFORMATION
+
 
 st.header("Customer Information")
 
@@ -103,9 +96,7 @@ with col2:
 st.divider()
 
 
-# ==========================================
-# 6. SERVICE AND SUBSCRIPTION INFORMATION
-# ==========================================
+# SERVICE AND SUBSCRIPTION INFORMATION
 
 st.header("Service and Subscription Information")
 
@@ -227,9 +218,8 @@ with col4:
 st.divider()
 
 
-# ==========================================
-# 7. BILLING AND PAYMENT INFORMATION
-# ==========================================
+
+# BILLING AND PAYMENT INFORMATION
 
 st.header("Billing and Payment Information")
 
@@ -269,18 +259,14 @@ with col6:
 st.divider()
 
 
-# ==========================================
-# 8. CUSTOMER CHURN PREDICTION
-# ==========================================
+
+# CUSTOMER CHURN PREDICTION
 
 st.header("Customer Churn Prediction")
 
 if st.button("Predict Customer Churn", type="primary"):
 
-    # --------------------------------------
     # INPUT VALIDATION
-    # --------------------------------------
-
     errors = []
 
     if phone_service == "No" and multiple_lines != "No phone service":
@@ -337,10 +323,9 @@ if st.button("Predict Customer Churn", type="primary"):
         )
 
 
-    # --------------------------------------
+   
     # DISPLAY ERRORS OR CONTINUE
-    # --------------------------------------
-
+    
     if errors:
 
         st.error("Please correct the following input errors:")
@@ -350,10 +335,8 @@ if st.button("Predict Customer Churn", type="primary"):
 
     else:
 
-        # ----------------------------------
         # CALCULATE ENGINEERED FEATURES
-        # ----------------------------------
-
+       
         if tenure <= 12:
             tenure_group = "New"
 
@@ -384,9 +367,7 @@ if st.button("Predict Customer Churn", type="primary"):
             number_of_services += 1
 
 
-        # ----------------------------------
         # PREPARE CUSTOMER INPUT DATA
-        # ----------------------------------
 
         customer_data = pd.DataFrame([{
 
@@ -414,11 +395,8 @@ if st.button("Predict Customer Churn", type="primary"):
 
         }])
 
-
-        # ----------------------------------
         # GENERATE PREDICTION
-        # ----------------------------------
-
+       
         prediction = random_forest_model.predict(
             customer_data
         )[0]
@@ -427,11 +405,8 @@ if st.button("Predict Customer Churn", type="primary"):
             customer_data
         )[0][1]
 
-
-        # ----------------------------------
         # RISK CLASSIFICATION
-        # ----------------------------------
-
+        
         if probability < 0.30:
 
             risk_level = "Low Risk"
@@ -461,10 +436,8 @@ if st.button("Predict Customer Churn", type="primary"):
             )
 
 
-        # ----------------------------------
         # SAVE PREDICTION HISTORY
-        # ----------------------------------
-
+       
         prediction_record = {
 
             "Customer Tenure": f"{tenure} months",
@@ -488,9 +461,7 @@ if st.button("Predict Customer Churn", type="primary"):
         )
 
 
-        # ----------------------------------
         # EXTRACT TOP IMPORTANT FEATURES
-        # ----------------------------------
 
         preprocessor = random_forest_model.named_steps["preprocessor"]
 
@@ -511,10 +482,7 @@ if st.button("Predict Customer Churn", type="primary"):
             ascending=False
         ).head(5)
 
-
-        # ----------------------------------
         # CUSTOMER PROFILE SUMMARY
-        # ----------------------------------
 
         st.divider()
 
@@ -559,10 +527,8 @@ if st.button("Predict Customer Churn", type="primary"):
             )
 
 
-        # ==================================
         # 9. DISPLAY PREDICTION RESULTS
-        # ==================================
-
+        
         st.divider()
 
         st.subheader("Prediction Result")
@@ -608,9 +574,7 @@ if st.button("Predict Customer Churn", type="primary"):
             )
 
 
-        # ----------------------------------
         # DISPLAY TOP CHURN FACTORS
-        # ----------------------------------
 
         st.divider()
 
@@ -653,9 +617,7 @@ if st.button("Predict Customer Churn", type="primary"):
         )
 
 
-# ==========================================
 # 10. CUSTOMER CHURN DASHBOARD
-# ==========================================
 
 st.divider()
 
@@ -667,9 +629,8 @@ if st.session_state.prediction_history:
         st.session_state.prediction_history
     )
 
-    # --------------------------------------
+   
     # CALCULATE DASHBOARD METRICS
-    # --------------------------------------
 
     total_customers = len(dashboard_df)
 
@@ -690,10 +651,8 @@ if st.session_state.prediction_history:
     average_churn_probability = churn_probabilities.mean()
 
 
-    # --------------------------------------
     # DISPLAY DASHBOARD METRICS
-    # --------------------------------------
-
+   
     col1, col2, col3, col4 = st.columns(4)
 
     with col1:
@@ -725,9 +684,7 @@ if st.session_state.prediction_history:
         )
 
 
-    # --------------------------------------
     # CUSTOMER CHURN DISTRIBUTION CHART
-    # --------------------------------------
 
     st.subheader("Customer Churn Prediction Distribution")
 
@@ -774,10 +731,7 @@ else:
         "Generate customer predictions to view dashboard statistics."
     )
 
-
-# ==========================================
 # 11. CUSTOMER PREDICTION HISTORY
-# ==========================================
 
 st.divider()
 
@@ -800,9 +754,7 @@ if st.session_state.prediction_history:
     )
 
 
-    # --------------------------------------
     # DOWNLOAD PREDICTION HISTORY AS CSV
-    # --------------------------------------
 
     csv_data = history_df.to_csv(
         index=False
@@ -816,9 +768,7 @@ if st.session_state.prediction_history:
     )
 
 
-    # --------------------------------------
     # CLEAR PREDICTION HISTORY
-    # --------------------------------------
 
     if st.button("Clear Prediction History"):
 
